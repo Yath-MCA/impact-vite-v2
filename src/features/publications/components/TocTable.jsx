@@ -2,8 +2,8 @@ import React from 'react';
 
 export default function TocTable({ rows, isBook }) {
   const list = Array.isArray(rows) ? rows : [];
-  const colLabel = isBook ? 'Chapter' : 'Section';
-  const titleLabel = isBook ? 'Chapter title' : 'Article title';
+  const colLabel = isBook ? 'Chapter' : 'DOI';
+  const titleLabel = /* isBook ? 'Chapter title' : 'Article title' */ 'Title';
 
   return (
     <div className="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-shadow-sm">
@@ -14,7 +14,7 @@ export default function TocTable({ rows, isBook }) {
       </div>
       <div className="tw-overflow-x-auto">
         <table className="tw-min-w-full tw-divide-y tw-divide-slate-200 tw-text-sm">
-          <thead className="tw-bg-slate-50 tw-text-left tw-text-xs tw-font-semibold tw-uppercase tw-tracking-wide tw-text-slate-600">
+          <thead className="tw-bg-navy tw-text-left tw-text-xs tw-font-semibold tw-uppercase tw-tracking-wide tw-text-white">
             <tr>
               <th className="tw-px-4 tw-py-3">{colLabel}</th>
               <th className="tw-px-4 tw-py-3">{titleLabel}</th>
@@ -33,7 +33,7 @@ export default function TocTable({ rows, isBook }) {
                     {row.link ? (
                       <a
                         href={row.link}
-                        className="tw-font-medium tw-text-primary tw-hover:text-primary-dark tw-hover:underline"
+                        className="tw-font-medium  tw-hover:text-primary-dark tw-hover:underline"
                       >
                         {row.title}
                       </a>

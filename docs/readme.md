@@ -8,9 +8,9 @@ A modular, role-driven Content Management System built with **React 19.3 + Vite*
 
 | File | Purpose |
 | :--- | :--- |
-| [`AGENTS.md`](./AGENTS.md) | **Mandatory rules for all AI coding agents** (architecture, ES2019 syntax/build floor, zero-CDN, security, MongoDB 3.6) |
-| [`PROJECT_STCTURE.md`](./PROJECT_STCTURE.md) | Complete annotated project folder tree and file responsibilities |
-| [`THIRD_PARTY_PLUGINS.md`](./THIRD_PARTY_PLUGINS.md) | OS/browser support matrix, ES2019 add-on rules, full third-party plugin matrix, and zero-CDN hosting guide |
+| [`agents.md`](./agents.md) | **Mandatory rules for all AI coding agents** (architecture, ES2019 syntax/build floor, zero-CDN, security, MongoDB 3.6) |
+| [`project_stcture.md`](./project_stcture.md) | Complete annotated project folder tree and file responsibilities |
+| [`third_party_plugins.md`](./third_party_plugins.md) | OS/browser support matrix, ES2019 add-on rules, full third-party plugin matrix, and zero-CDN hosting guide |
 
 ---
 

@@ -25,7 +25,8 @@ export default defineConfig(({
     const env = loadEnv(mode, process.cwd(), '');
     const selectedEnv = ENV_FILES[mode] || 'env/env.local.js';
 
-    const basePath = env.VITE_BASE_PATH || '/cms/';
+    // Use relative URLs so the same dist can be deployed under /react-app/ or /vite/.
+    const basePath = env.VITE_BASE_PATH || './';
     const proxyTarget = env.VITE_PROXY_TARGET || 'http://localhost:8080';
 
     return {

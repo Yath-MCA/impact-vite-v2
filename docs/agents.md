@@ -5,7 +5,7 @@ Every AI coding agent (Copilot, Cursor, Gemini, Claude, Windsurf, etc.) working 
 ---
 
 ## 1. Architecture & Code Organization Rules
-1. **Follow the folder structure in [`PROJECT_STCTURE.md`](./PROJECT_STCTURE.md).**
+1. **Follow the folder structure in [`project_stcture.md`](./project_stcture.md).**
    - Every top-level route lives in `src/pages/<name>/` with `index.js`, `<Name>.jsx`, `page.config.js`, and `<Name>.module.css`.
    - Shared UI grids go in `src/components/data-grid/` (never duplicate AG Grid setups inside feature pages).
    - Pure business logic, engines, and parsers belong in `src/core/` as framework-agnostic ES6 classes.

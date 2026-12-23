@@ -25,12 +25,13 @@ export default function CoverSection({ heading, clientConfig, resData }) {
   );
 
   return (
-    <section className="tw-flex tw-flex-col tw-gap-5 tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-p-5 tw-shadow-sm tw-sm:flex-row tw-sm:items-start">
-      <MetaDetails heading={heading} facts={facts} />
+    <section className="tw-flex tw-flex-col tw-gap-5 tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-p-5 tw-shadow-sm sm:tw-flex-row sm:tw-items-start">
       <div className="tw-shrink-0">
         <CoverImage coverName={coverName} alt={heading} />
       </div>
-
+      <div className="tw-min-w-0 tw-flex-1">
+        <MetaDetails heading={heading} facts={facts} />
+      </div>
     </section>
   );
 }

@@ -15,13 +15,24 @@ const Validate = lazy(function () { return import('../pages/validate'); });
 const Editor = lazy(function () { return import('../pages/editor'); });
 const ReadOnly = lazy(function () { return import('../pages/readonly'); });
 
+const DEPLOYMENT_CONTEXTS = ['/react-app', '/vite'];
+
+function getRouterBasename() {
+  if (typeof window === 'undefined') return '';
+
+  const pathname = window.location.pathname;
+  return DEPLOYMENT_CONTEXTS.find((context) =>
+    pathname === context || pathname.startsWith(`${context}/`)
+  ) || '';
+}
+
 export default function AppRoutes() {
   const hasKeyQuery =
     typeof window !== 'undefined' &&
     window.location.search.indexOf('key=') !== -1;
 
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter basename={getRouterBasename()}>
       <Suspense fallback={<div className="p-6 text-sm">Loading...</div>}>
         <Routes>
           <Route

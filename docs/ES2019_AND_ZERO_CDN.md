@@ -79,3 +79,13 @@ Every plugin is either **bundled into `dist/` from `node_modules` by Vite** or *
    - All `/vendor/` and `/config/` paths resolve under the active Tomcat sub-path (e.g., `/cms/vendor/...`, `/cms/config/...`).
    - Font icons (Summernote Lite) load locally without 404s.
 4. Smoke-test the built `dist/` bundle in the oldest supported Chromium/Firefox build available.
+
+---
+
+## 5. Tomcat Sub-Path Deployment
+
+The same build supports `/react-app/` and `/vite/` under Tomcat ROOT. Vite uses relative asset paths, while React Router detects the active folder at runtime.
+
+`BrowserRouter` requires Tomcat fallback routing for direct navigation and refreshes, for example `/vite/validate?key=xxxxx`. Exclude `/api/*`, `/impactapinew/*`, `/IMPACT/*`, and existing `/assets/*` and `/config/*` files from the fallback.
+
+See [`DEPLOYMENT.md`](DEPLOYMENT.md) for the deployment paths, rewrite boundaries, and build commands.

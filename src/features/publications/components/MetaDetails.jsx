@@ -8,7 +8,7 @@ export default function MetaDetails({ heading, facts }) {
       {heading && (
         <h2 className="tw-mb-3 tw-text-lg tw-font-semibold tw-text-slate-900">{heading}</h2>
       )}
-      <dl className="tw-grid tw-grid-cols-1 tw-gap-x-6 tw-gap-y-2.5 tw-sm:grid-cols-2">
+      <dl className="tw-grid tw-grid-cols-2 tw-gap-x-6 tw-gap-y-2.5">
         {items.map(function (fact) {
           return (
             <div key={fact[0]} className="tw-border-b tw-border-slate-100 tw-pb-1.5">

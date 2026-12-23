@@ -24,9 +24,12 @@ export default function PublicationItemsView({
     },
     [resData]
   );
-
-
-  
+   const heading = useMemo(
+    function () {
+      return validateEntryEngine.contentsHeading(resData);
+    },
+    [resData]
+  );
 
   const rows = useMemo(
     function () {
@@ -44,7 +47,7 @@ export default function PublicationItemsView({
       />
 
       <main className="tw-mx-auto tw-w-full tw-max-w-7xl tw-flex-1 tw-space-y-5 tw-overflow-y-auto tw-px-5 tw-py-5">
-        <WelcomeBanner html={clientConfig && clientConfig.welcomeText}/>
+        <WelcomeBanner html={clientConfig && clientConfig.welcomeText} />
 
         {/* <CoverSection clientConfig={clientConfig} resData={resData} /> */}
 
@@ -53,10 +56,11 @@ export default function PublicationItemsView({
           resData={resData}
           rows={rows}
           isBook={isBook}
+          heading={heading}
         />
       </main>
 
-      <AppFooter />
+      <AppFooter navbar={clientConfig} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 export default {
+  "companyName": "Newgen Knowledge Works",
   "favicon": "LWW",
   "theme": {
     "navbar": "white"
