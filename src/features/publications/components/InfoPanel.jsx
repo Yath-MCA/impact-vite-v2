@@ -1,5 +1,7 @@
 import React from 'react';
 
+import ThirdPartyPluginsNotice from './ThirdPartyPluginsNotice';
+
 // Tailwind preflight strips list and link styles from raw HTML, so restore them here.
 const RICH_HTML =
   '[&_ul]:tw-list-disc [&_ul]:tw-pl-5 [&_ol]:tw-list-decimal [&_ol]:tw-pl-5 ' +
@@ -81,7 +83,7 @@ export default function InfoPanel({ clientConfig }) {
   return (
     <div className="tw-space-y-4 ">
       <div className="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-[#E4EEFB] tw-p-5 tw-shadow-sm">
-        <h3 className="tw-mb-3 tw-text-base tw-font-semibold tw-text-brand-navy">
+        <h3 className="tw-mb-3 tw-text-lg tw-font-semibold tw-text-brand-navy">
           Instructions
         </h3>
         {renderInstructions(cfg)}
@@ -89,7 +91,7 @@ export default function InfoPanel({ clientConfig }) {
 
       {(disclaimerHtml || sectionText) && (
         <div className="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-[#E4EEFB] tw-p-5 tw-shadow-sm">
-          <h3 className="tw-mb-2 tw-text-base tw-font-semibold tw-text-brand-navy">
+          <h3 className="tw-mb-2 tw-text-lg tw-font-semibold tw-text-brand-navy">
             Disclaimer
           </h3>
           {disclaimerHtml ? (
@@ -109,14 +111,7 @@ export default function InfoPanel({ clientConfig }) {
         </div>
       )}
 
-      {cfg.thirdPartyHtml && (
-        <div className="tw-rounded-lg tw-border tw-border-amber-200 tw-bg-amber-50 tw-p-5 tw-shadow-sm">
-          <div
-            className={'tw-text-sm tw-text-slate-800 ' + RICH_HTML}
-            dangerouslySetInnerHTML={{ __html: cfg.thirdPartyHtml }}
-          />
-        </div>
-      )}
+      <ThirdPartyPluginsNotice />
     </div>
   );
 }

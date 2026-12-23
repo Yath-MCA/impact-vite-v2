@@ -13,9 +13,7 @@ export default function WelcomeBanner({ html, heading }) {
   }
   return (
     <section className="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-px-5 tw-py-4 tw-shadow-sm">
-      <h1 className="tw-text-base tw-font-semibold tw-text-slate-800 tw-md:text-lg">
-        {heading || 'Welcome to IMPACT'}
-      </h1>
+      <h1 className="tw-text-base tw-font-semibold tw-text-slate-800 tw-md:text-lg">Welcome to IMPACT</h1>
     </section>
   );
 }

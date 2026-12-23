@@ -8,7 +8,7 @@ export default function ThirdPartyPluginsNotice({ className = '' }) {
         className
       }
     >
-      <h4 className="tw-mb-2 tw-text-base tw-font-semibold tw-text-brand-navy">
+      <h4 className="tw-mb-2 tw-text-lg tw-font-semibold tw-text-brand-navy">
         Third Party Plug-Ins:
       </h4>
       <p className="tw-mb-3 tw-leading-relaxed">
@@ -16,7 +16,7 @@ export default function ThirdPartyPluginsNotice({ className = '' }) {
         changes in the editor is not recommended as it might affect the content
         quality and the underlying metadata, which will delay publication.
       </p>
-      <span className="tw-block tw-text-xs tw-font-semibold tw-text-brand-navy">
+      <span className="tw-block tw-text-base tw-font-semibold tw-text-brand-navy">
         Chinese Version:
       </span>
       <p className="tw-mt-1 tw-leading-relaxed">

@@ -3,9 +3,9 @@ import { prefixAssetUrl } from '../../../utils/clientConfigLoader';
 
 export default function BrandLogo({ navbar }) {
   const nav = navbar || {};
-  const src = prefixAssetUrl(nav.logo_src || 'assets/logo/company-logo.svg');
-  const alt = nav.logo_alt || 'IMPACT Logo';
-  const height = nav.logo_height || '36';
+  const src = prefixAssetUrl(nav.logo&&nav.logo.src || 'assets/logo/company-logo.svg');
+  const alt = nav.logo.alt || 'IMPACT Logo';
+  const height = nav.logo.height || '36';
   const href = nav.href || '';
 
   const img = (

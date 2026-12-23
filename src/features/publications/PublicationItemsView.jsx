@@ -25,26 +25,8 @@ export default function PublicationItemsView({
     [resData]
   );
 
-  const heading = useMemo(
-    function () {
-      return validateEntryEngine.contentsHeading(resData);
-    },
-    [resData]
-  );
 
-  const coverName = useMemo(
-    function () {
-      return validateEntryEngine.renderCoverName(resData);
-    },
-    [resData]
-  );
-
-  const facts = useMemo(
-    function () {
-      return validateEntryEngine.renderFacts(resData, isBook);
-    },
-    [resData, isBook]
-  );
+  
 
   const rows = useMemo(
     function () {
@@ -56,21 +38,19 @@ export default function PublicationItemsView({
   return (
     <div className="tw-flex tw-min-h-screen tw-flex-col tw-bg-slate-50">
       <AppHeader
-        navbar={clientConfig && clientConfig.navbar}
+        navbar={clientConfig}
         onFaqClick={onFaqClick}
         onHelpClick={onHelpClick}
       />
 
       <main className="tw-mx-auto tw-w-full tw-max-w-7xl tw-flex-1 tw-space-y-5 tw-overflow-y-auto tw-px-5 tw-py-5">
-        <WelcomeBanner
-          html={clientConfig && clientConfig.welcomeText}
-          heading={heading}
-        />
+        <WelcomeBanner html={clientConfig && clientConfig.welcomeText}/>
 
-        <CoverSection coverName={coverName} heading={heading} facts={facts} />
+        {/* <CoverSection clientConfig={clientConfig} resData={resData} /> */}
 
         <ContentColumns
           clientConfig={clientConfig}
+          resData={resData}
           rows={rows}
           isBook={isBook}
         />

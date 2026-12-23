@@ -4,7 +4,7 @@ export default {
     "navbar": "white"
   },
   "logo": {
-    "src": "assets/images/client_logo/LWW.svg",
+    "src": "assets/logo/clients/LWW.svg",
     "alt": "LWW logo",
     "href": "https://journals.lww.com/"
   },
