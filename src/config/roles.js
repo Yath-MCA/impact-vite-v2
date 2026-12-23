@@ -1,0 +1,6 @@
+export const ROLES = {
+  ADMIN: 'ADMIN',
+  EDITOR: 'EDITOR',
+  VALIDATOR: 'VALIDATOR',
+  VIEWER: 'VIEWER',
+};

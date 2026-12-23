@@ -1,0 +1,52 @@
+{
+  "global_ignore": [
+    "uid",
+    "time_u",
+    "id",
+    "_v",
+    "_sb",
+    "apikey"
+  ],
+  "global_date_column_iso": [
+    "timeiso_c",
+    "timeiso_u"
+  ],
+  "global_date_column": [
+    "timeiso"
+  ],
+  "collection_ignore": {
+    "rShareandinvite": [
+      "allroles",
+      "currenturl",
+      "division",
+      "docid",
+      "editor",
+      "emailtolist",
+      "ftp",
+      "key",
+      "linkinfo",
+      "nextrole.role",
+      "nextrole.rolename",
+      "order",
+      "roleabstracttaskid",
+      "roletaskid",
+      "sharedcolor",
+      "signouttime_iso",
+      "targettbl",
+      "titleinfo.authorgroup",
+      "titleinfo.cover",
+      "titleinfo.doctitle",
+      "titleinfo.identifier",
+      "titleinfo.projectname",
+      "type",
+      "currenturl",
+      "division",
+      "docid",
+      "emailtolist",
+      "ftp",      
+      "roletaskid",
+      "sharedcolor",
+      "signouttime_iso"
+    ]
+  }
+}

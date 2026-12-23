@@ -1,0 +1,11 @@
+.card {
+  max-width: 380px;
+  margin: 4rem auto;
+}
+
+/* Login page local styles (utilities come from Tailwind). */
+
+.login-page input:disabled,
+.login-page button:disabled {
+  cursor: not-allowed;
+}

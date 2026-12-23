@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<editorMenus>
+  <group id="core">
+    <item id="save" label="Save" shortcut="Ctrl+S" />
+    <item id="versionDiff" label="Version Diff" dialog="VersionDiffDialog" />
+    <item id="metadata" label="Metadata" dialog="MetadataDialog" />
+  </group>
+</editorMenus>

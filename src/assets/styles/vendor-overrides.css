@@ -1,0 +1,4 @@
+/* Overrides for SweetAlert2, Tippy.js, and Summernote Lite */
+.note-editor.note-frame {
+  border-color: #cbd5e1;
+}

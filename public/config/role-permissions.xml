@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<permissions>
+  <role id="ADMIN" routes="dashboard,validate,editor,readonly" canConfigureColumns="true" />
+  <role id="EDITOR" routes="dashboard,editor,readonly" canConfigureColumns="true" />
+  <role id="VALIDATOR" routes="dashboard,validate,readonly" canConfigureColumns="false" />
+  <role id="VIEWER" routes="dashboard,readonly" canConfigureColumns="false" />
+</permissions>

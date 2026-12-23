@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <state id="DRAFT" label="Draft">
+    <transition to="IN_REVIEW" roles="ADMIN,EDITOR" action="Submit for Review" />
+  </state>
+  <state id="IN_REVIEW" label="In Review">
+    <transition to="APPROVED" roles="ADMIN,VALIDATOR" action="Approve" />
+    <transition to="DRAFT" roles="ADMIN,VALIDATOR" action="Request Changes" />
+  </state>
+  <state id="APPROVED" label="Approved">
+    <transition to="PUBLISHED" roles="ADMIN" action="Publish" />
+  </state>
+  <state id="PUBLISHED" label="Published" locked="true" />
+</workflow>
