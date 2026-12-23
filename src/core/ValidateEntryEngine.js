@@ -148,6 +148,24 @@ export class ValidateEntryEngine {
         return id;
     }
 
+    contentDetails(rawValue) {
+        if (!rawValue || typeof rawValue !== 'object') return [];
+
+        const details = [];
+        if (rawValue.doi) details.push(String(rawValue.doi));
+        if (rawValue.doctype) details.push(String(rawValue.doctype));
+
+        const firstPage = rawValue.fpage ? String(rawValue.fpage) : '';
+        const lastPage = rawValue.lpage ? String(rawValue.lpage) : '';
+        if (firstPage && lastPage) {
+            details.push(firstPage + '\u2013' + lastPage);
+        } else if (firstPage || lastPage) {
+            details.push(firstPage || lastPage);
+        }
+
+        return details;
+    }
+
     authorEntry(resData, id) {
         const links = this.lookupById(resData.allrolelinks, id);
         if (!links || !links.length) return null;
@@ -225,6 +243,7 @@ export class ValidateEntryEngine {
                     rows.push({
                         subject: self.sectionLabel(section),
                         title: self.contentTitle(resData, id, rawValue),
+                        details: self.contentDetails(rawValue),
                         status: self.displayStatus(self.articleStatus(resData, id)),
                         link: self.authorLink(resData, id),
                     });
@@ -240,6 +259,7 @@ export class ValidateEntryEngine {
             return {
                 subject: 'Chapter ' + (index + 1),
                 title: row.title,
+                details: row.details,
                 status: row.status,
                 link: row.link,
             };

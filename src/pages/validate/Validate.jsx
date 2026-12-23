@@ -4,6 +4,34 @@ import apiService, { API_ENDPOINTS } from '../../api/apiService';
 import { validateEntryEngine } from '../../core/ValidateEntryEngine';
 import { resolveClient } from '../../config/clients';
 import PublicationItemsView from '../../features/publications/PublicationItemsView';
+import { getValidationClient } from '../../utils/validateResponse';
+import { validatePageConfig } from './page.config';
+
+const VALIDATED_RESPONSE_STORAGE_KEY = 'impact:validated-response';
+
+function updateValidatePageMeta() {
+  if (typeof document === 'undefined') return;
+
+  document.title = validatePageConfig.title;
+  let favicon = document.querySelector('link[rel="icon"]');
+  if (!favicon) {
+    favicon = document.createElement('link');
+    favicon.setAttribute('rel', 'icon');
+    document.head.appendChild(favicon);
+  }
+  favicon.setAttribute('href', validatePageConfig.favicon);
+}
+
+function readStoredValidationResponse() {
+  if (typeof window === 'undefined') return null;
+
+  try {
+    const stored = window.sessionStorage.getItem(VALIDATED_RESPONSE_STORAGE_KEY);
+    return stored ? JSON.parse(stored) : null;
+  } catch (_error) {
+    return null;
+  }
+}
 
 export default function Validate() {
   const [searchParams] = useSearchParams();
@@ -13,9 +41,19 @@ export default function Validate() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  useEffect(function () {
+    updateValidatePageMeta();
+  }, []);
+
   useEffect(
     function () {
       if (!key) {
+        const storedResponse = readStoredValidationResponse();
+        if (storedResponse) {
+          setResData(storedResponse);
+          return undefined;
+        }
+
         setError('Missing ?key= parameter in URL.');
         return undefined;
       }
@@ -28,7 +66,28 @@ export default function Validate() {
         .makeRequest(API_ENDPOINTS.URL_VALIDITY, { key: key })
         .then(function (response) {
           if (!active) return;
-          setResData(response.data || {});
+          const validatedResponse = response.data || {};
+          setResData(validatedResponse);
+
+          try {
+            window.sessionStorage.setItem(
+              VALIDATED_RESPONSE_STORAGE_KEY,
+              JSON.stringify(validatedResponse)
+            );
+          } catch (_error) {
+            // Storage can be unavailable in private or restricted browser modes.
+          }
+
+          // Keep the bearer key out of browser history and the visible URL
+          // after the backend has accepted it. The current request already
+          // completed with the original key before this URL is changed.
+          if (typeof window !== 'undefined') {
+            window.history.replaceState(
+              {},
+              document.title,
+              window.location.pathname
+            );
+          }
         })
         .catch(function (err) {
           if (!active) return;
@@ -48,7 +107,7 @@ export default function Validate() {
   const clientConfig = useMemo(
     function () {
       if (!resData) return null;
-      const results = resolveClient(resData.client, resData.type);
+      const results = resolveClient(getValidationClient(resData), resData.type);
       return results;
     },
     [resData]

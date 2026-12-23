@@ -4,12 +4,11 @@
     "version": "1.0.0",
     "type": "module",
     "scripts": {
-        "dev": "vite --mode local",
+        "dev": "vite --mode development",
         "dev:uat": "vite --mode uat",
         "build": "vite build --mode prod",
         "build:uat": "vite build --mode uat",
-        "build:prod": "vite build --mode prod",
-        "preview": "vite preview"
+        "build:prod": "vite build --mode prod"
     },
     "dependencies": {
         "@microsoft/clarity": "^1.0.0",
