@@ -5,7 +5,7 @@ export default function WelcomeBanner({ html, heading }) {
     return (
       <section className="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-px-5 tw-py-4 tw-shadow-sm">
         <div
-          className="tw-text-base tw-font-medium tw-text-slate-800 tw-md:text-lg"
+          className="tw-text-base tw-font-medium tw-text-navy md:tw-text-lg"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </section>

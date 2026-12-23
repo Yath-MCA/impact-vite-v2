@@ -16,7 +16,7 @@ export default {
                     700: '#c95f1d',
                 },
                 'brand-navy': '#002147',
-                'navy': '#002147',
+                'navy': '#002164',
             },
             fontFamily: {
                 sans: ['"Segoe UI"', '"Helvetica Neue"', 'ui-sans-serif', 'system-ui', 'sans-serif'],

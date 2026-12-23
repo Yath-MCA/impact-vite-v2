@@ -63,7 +63,7 @@ export default function PublicationItemsView({
 
       <main className="tw-mx-auto tw-w-full tw-max-w-7xl tw-flex-1 tw-space-y-5 tw-overflow-y-auto tw-px-5 tw-py-5">
         <WelcomeBanner
-          html={clientConfig && clientConfig.welcomeHeading}
+          html={clientConfig && clientConfig.welcomeText}
           heading={heading}
         />
 
