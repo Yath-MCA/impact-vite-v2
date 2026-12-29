@@ -10,3 +10,21 @@ export function getValidationClient(resData) {
 
   return resData && resData.client ? resData.client : '';
 }
+
+/**
+ * urlvalidity returns the publication document under `data` for the normal
+ * flow, while older responses put those fields at the top level. Keep the
+ * response metadata and expose the document fields consistently to the UI.
+ */
+export function normalizeValidationResponse(response) {
+  if (!response || typeof response !== 'object' || Array.isArray(response)) {
+    return response || {};
+  }
+
+  const data = response.data;
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    return response;
+  }
+
+  return Object.assign({}, response, data);
+}

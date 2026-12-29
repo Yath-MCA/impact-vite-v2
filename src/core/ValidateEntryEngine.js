@@ -88,8 +88,7 @@ export class ValidateEntryEngine {
 
     renderCoverName(resData) {
         const impact = (resData && resData.impact) || {};
-        const raw =
-            resData.supplematerialcover || impact.identifier || resData.journalid || '';
+        const raw = resData.supplematerialcover ||  resData.journalid || '';
         return String(raw).replace(/\.(png|jpg|jpeg)$/i, '');
     }
 
@@ -104,7 +103,8 @@ export class ValidateEntryEngine {
     }
 
     sectionLabel(section) {
-        const result1 = (section && section.toccontent && section.toccontent[1] && section.toccontent[1].docnumber);
+        const firstContent = section && section.toccontent && section.toccontent[0];
+        const result1 = firstContent && typeof firstContent === 'object' ? firstContent.docnumber : '';
         const result2 = (section && (section.toctitle || section.subject || section.doctype)) || '';
         return result1 ? result1 : result2;
     }
@@ -166,6 +166,7 @@ export class ValidateEntryEngine {
 
         const details = [];
         if (rawValue.doi) details.push(String(rawValue.doi));
+        if (rawValue.docdoi) details.push(String(rawValue.docdoi));
         if (rawValue.doctype) details.push(String(rawValue.doctype));
 
         const firstPage = rawValue.fpage ? String(rawValue.fpage) : '';
@@ -181,10 +182,33 @@ export class ValidateEntryEngine {
 
     authorEntry(resData, id) {
         const links = this.lookupById(resData.allrolelinks, id);
-        if (!links || !links.length) return null;
-        for (let i = 0; i < links.length; i += 1) {
-            if (links[i] && String(links[i].role || '').toLowerCase() === 'author') {
-                return links[i];
+        if (links && links.length) {
+            for (let i = 0; i < links.length; i += 1) {
+                if (links[i] && String(links[i].role || '').toLowerCase() === 'author') {
+                    return links[i];
+                }
+            }
+        }
+
+        // Current Java responses embed role links on each toccontent item.
+        // Retain allrolelinks above for legacy publication responses.
+        const content = this.findContent(resData, id);
+        const urls = content && Array.isArray(content.urls) ? content.urls : [];
+        for (let i = 0; i < urls.length; i += 1) {
+            if (urls[i] && String(urls[i].role || '').toLowerCase() === 'author') {
+                return urls[i];
+            }
+        }
+        return null;
+    }
+
+    findContent(resData, id) {
+        const sections = resData && Array.isArray(resData.tocsection) ? resData.tocsection : [];
+        for (let i = 0; i < sections.length; i += 1) {
+            const content = sections[i] && sections[i].toccontent;
+            if (!Array.isArray(content)) continue;
+            for (let j = 0; j < content.length; j += 1) {
+                if (this.contentId(content[j]) === id) return content[j];
             }
         }
         return null;

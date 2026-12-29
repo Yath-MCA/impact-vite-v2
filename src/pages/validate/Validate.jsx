@@ -4,9 +4,10 @@ import apiService, { API_ENDPOINTS } from '../../api/apiService';
 import { validateEntryEngine } from '../../core/ValidateEntryEngine';
 import { resolveClient } from '../../config/clients';
 import PublicationItemsView from '../../features/publications/PublicationItemsView';
-import { getValidationClient } from '../../utils/validateResponse';
+import { getValidationClient, normalizeValidationResponse } from '../../utils/validateResponse';
 import { validatePageConfig } from './page.config';
 import { isLocalHost } from '../../api/runtimeFlags.js';
+import { downloadLandingFile } from '../../services/downloadService';
 
 const VALIDATED_RESPONSE_STORAGE_KEY = 'impact:validated-response';
 
@@ -100,7 +101,7 @@ export default function Validate() {
           // apiService.makeRequest returns axiosResponse.data already.
           // Reading response.data here would discard the backend payload's
           // top-level fields (r, data, client, etc.) and prevent rendering.
-          const validatedResponse = response || {};
+          const validatedResponse = normalizeValidationResponse(response);
           setResData(validatedResponse);
 
           try {
@@ -146,17 +147,13 @@ export default function Validate() {
   );
 
   const handleFaq = function () {
-    if (window.iDownloadMethod && typeof window.iDownloadMethod.click === 'function') {
-      const pdfKey = (clientConfig && clientConfig.faqPdfKey) || 'Help_FAQ_pdf';
-      window.iDownloadMethod.click(pdfKey, 'landing');
-    }
+    const pdfKey = (clientConfig && clientConfig.faqPdfKey) || 'Help_FAQ_pdf';
+    downloadLandingFile(pdfKey, resData, { client: clientConfig && clientConfig.clientKey });
   };
 
   const handleHelp = function () {
-    if (window.iDownloadMethod && typeof window.iDownloadMethod.click === 'function') {
-      const pdfKey = (clientConfig && clientConfig.helpPdfKey) || 'Help_Guide_pdf';
-      window.iDownloadMethod.click(pdfKey, 'landing');
-    }
+    const pdfKey = (clientConfig && clientConfig.helpPdfKey) || 'Help_Guide_pdf';
+    downloadLandingFile(pdfKey, resData, { client: clientConfig && clientConfig.clientKey });
   };
 
   if (loading) {

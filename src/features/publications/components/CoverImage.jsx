@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { prefixAssetUrl } from '../../../utils/clientConfigLoader';
+import { buildCoverUrl } from '../../../utils/coverUrl';
 
-export default function CoverImage({ coverName, alt }) {
+export default function CoverImage({ coverName, alt, resData, client }) {
   const [failed, setFailed] = useState(false);
 
   if (!coverName || failed) {
@@ -12,7 +13,7 @@ export default function CoverImage({ coverName, alt }) {
     );
   }
 
-  const src = prefixAssetUrl('assets/covers/' + coverName + '.jpg');
+  const src = buildCoverUrl(resData, client) || prefixAssetUrl('assets/covers/' + coverName + '.jpg');
 
   return (
     <img

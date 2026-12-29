@@ -6,13 +6,13 @@ export default function TocTable({ rows, isBook }) {
   const titleLabel = /* isBook ? 'Chapter title' : 'Article title' */ 'Title';
 
   return (
-    <div className="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-shadow-sm">
-      <div className="tw-border-b tw-border-slate-200 tw-px-5 tw-py-3">
+    <div className="tw-flex tw-max-h-96 tw-flex-col tw-overflow-hidden tw-rounded-lg tw-border tw-border-slate-200 tw-bg-white tw-shadow-sm lg:tw-h-full lg:tw-max-h-none">
+      <div className="tw-shrink-0 tw-border-b tw-border-slate-200 tw-px-5 tw-py-3">
         <h3 className="tw-text-base tw-font-semibold tw-text-brand-navy">
           TOC Contents ({list.length})
         </h3>
       </div>
-      <div className="tw-max-h-[100vh] tw-overflow-auto">
+      <div className="tw-min-h-0 tw-flex-1 tw-overflow-auto">
         <table className="tw-w-full tw-table-auto tw-divide-y tw-divide-slate-200 tw-text-sm">
           <thead className="tw-sticky tw-top-0 tw-z-10 tw-bg-navy tw-text-left tw-text-xs tw-font-semibold tw-uppercase tw-tracking-wide tw-text-white">
             <tr>
@@ -25,7 +25,7 @@ export default function TocTable({ rows, isBook }) {
             {list.map(function (row, idx) {
               const isReady = row.status === 'Ready To Proof';
               return (
-                <tr key={idx} className="tw-hover:bg-slate-50">
+                <tr key={idx} className="hover:tw-bg-slate-50">
                   <td className="tw-align-top tw-w-px tw-whitespace-nowrap tw-px-4 tw-py-3 tw-font-medium tw-text-slate-700">
                     {row.subject}
                   </td>
