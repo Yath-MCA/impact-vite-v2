@@ -3,12 +3,12 @@ import CoverSection from './CoverSection';
 import InfoPanel from './InfoPanel';
 import TocTable from './TocTable';
 
-export default function ContentColumns({ heading, clientConfig, resData, rows, isBook }) {
+export default function ContentColumns({ heading, clientConfig, resData, rows, isBook, onFaqClick, onHelpClick }) {
   
   return (
     <section className="tw-grid tw-grid-cols-1 tw-gap-5 lg:tw-grid-cols-12">
       <div className="tw-min-w-0 lg:tw-col-span-5">
-        <InfoPanel clientConfig={clientConfig} />
+        <InfoPanel clientConfig={clientConfig} resData={resData} onFaqClick={onFaqClick} onHelpClick={onHelpClick} />
       </div>
       <div className="tw-min-w-0 lg:tw-relative lg:tw-col-span-7">
         <div className="tw-flex tw-flex-col tw-gap-5 lg:tw-absolute lg:tw-inset-0">

@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 import ThirdPartyPluginsNotice from './ThirdPartyPluginsNotice';
+import styles from '../../../pages/validate/Validate.module.scss';
 
 // Tailwind preflight strips list and link styles from raw HTML, so restore them here.
 const RICH_HTML =
@@ -70,7 +71,8 @@ function renderInstructions(cfg) {
   });
 }
 
-export default function InfoPanel({ clientConfig }) {
+export default function InfoPanel({ clientConfig, resData, onFaqClick, onHelpClick }) {
+  const contentRef = useRef(null);
   const cfg = clientConfig || {};
   const sectionText =
     cfg.disclaimerSection &&
@@ -80,8 +82,65 @@ export default function InfoPanel({ clientConfig }) {
       : '';
   const disclaimerHtml = cfg.disclaimerBody || cfg.disclaimer;
 
+  useEffect(function () {
+    const root = contentRef.current;
+    if (!root) return undefined;
+
+    const faqLinks = root.querySelectorAll('.download-faq');
+    const guideLinks = root.querySelectorAll('.download-user-guide');
+    const listeners = [];
+
+    faqLinks.forEach(function (element) {
+      element.setAttribute('title', 'Click to download the FAQs');
+      element.setAttribute('role', 'button');
+      element.setAttribute('tabindex', '0');
+      const handler = function (event) {
+        event.preventDefault();
+        if (onFaqClick) onFaqClick();
+      };
+      element.addEventListener('click', handler);
+      listeners.push([element, 'click', handler]);
+    });
+
+    guideLinks.forEach(function (element) {
+      element.setAttribute('title', 'Click to download the User Guide');
+      element.setAttribute('role', 'button');
+      element.setAttribute('tabindex', '0');
+      const handler = function (event) {
+        event.preventDefault();
+        if (onHelpClick) onHelpClick();
+      };
+      element.addEventListener('click', handler);
+      listeners.push([element, 'click', handler]);
+    });
+
+    const impact = (resData && resData.impact) || {};
+    const responseEmail = resData && (resData.supportEmail || resData.supportemail || resData.email);
+    const emailElements = root.querySelectorAll('[data-email]');
+    emailElements.forEach(function (element) {
+      const email = cfg.supportEmail || responseEmail || element.getAttribute('data-email') || '';
+      if (!email) return;
+      const projectName = (resData && (resData.projectname || resData.manuscriptno)) || impact.projectname || '';
+      const href = 'mailto:' + email + '?subject=' + encodeURIComponent(projectName) + '&body=' + encodeURIComponent('Hi IMPACT,');
+      let target = element;
+      if (element.tagName.toLowerCase() !== 'a') {
+        target = document.createElement('a');
+        target.innerHTML = element.innerHTML;
+        target.className = element.className;
+        element.replaceWith(target);
+      }
+      target.setAttribute('href', href);
+      target.setAttribute('data-email', email);
+      target.textContent = email;
+    });
+
+    return function () {
+      listeners.forEach(function (item) { item[0].removeEventListener(item[1], item[2]); });
+    };
+  }, [cfg.supportEmail, onFaqClick, onHelpClick, resData]);
+
   return (
-    <div className="tw-space-y-4 ">
+    <div ref={contentRef} className={'tw-space-y-4 ' + styles.wrap}>
       <div className="tw-rounded-lg tw-border tw-border-slate-200 tw-bg-[#E4EEFB] tw-p-5 tw-shadow-sm">
         <h3 className="tw-mb-3 tw-text-lg tw-font-semibold tw-text-brand-navy">
           Instructions

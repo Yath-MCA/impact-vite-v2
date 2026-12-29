@@ -57,6 +57,8 @@ export default function PublicationItemsView({
           rows={rows}
           isBook={isBook}
           heading={heading}
+          onFaqClick={onFaqClick}
+          onHelpClick={onHelpClick}
         />
       </main>
 

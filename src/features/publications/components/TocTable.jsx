@@ -15,7 +15,7 @@ export default function TocTable({ rows, isBook }) {
       <div className="tw-min-h-0 tw-flex-1 tw-overflow-auto">
         <table className="tw-w-full tw-table-auto tw-divide-y tw-divide-slate-200 tw-text-sm">
           <thead className="tw-sticky tw-top-0 tw-z-10 tw-bg-navy tw-text-left tw-text-xs tw-font-semibold tw-uppercase tw-tracking-wide tw-text-white">
-            <tr>
+            <tr className="tw-text-center">
               <th className="tw-px-4 tw-py-3">{colLabel}</th>
               <th className="tw-px-4 tw-py-3">{titleLabel}</th>
               <th className="tw-px-4 tw-py-3">Status</th>
@@ -27,7 +27,7 @@ export default function TocTable({ rows, isBook }) {
               return (
                 <tr key={idx} className="hover:tw-bg-slate-50">
                   <td className="tw-align-top tw-w-px tw-whitespace-nowrap tw-px-4 tw-py-3 tw-font-medium tw-text-slate-700">
-                    {row.subject}
+                    {row.docnumber}
                   </td>
                   <td className="tw-align-top tw-min-w-0 tw-whitespace-normal tw-break-words tw-px-4 tw-py-3 tw-text-slate-800">
                     <div>{row.title}</div>

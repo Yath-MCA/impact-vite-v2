@@ -8,10 +8,20 @@ import { getValidationClient, normalizeValidationResponse } from '../../utils/va
 import { validatePageConfig } from './page.config';
 import { isLocalHost } from '../../api/runtimeFlags.js';
 import { downloadLandingFile } from '../../services/downloadService';
+import { prefixAssetUrl } from '../../utils/clientConfigLoader';
 
 const VALIDATED_RESPONSE_STORAGE_KEY = 'impact:validated-response';
 
-function updateValidatePageMeta() {
+function resolveFavicon(clientConfig) {
+  const configured = clientConfig && clientConfig.favicon;
+  if (!configured || typeof configured !== 'string') return validatePageConfig.favicon;
+  if (/^https?:\/\//i.test(configured) || configured.indexOf('/') !== -1) {
+    return prefixAssetUrl(configured);
+  }
+  return prefixAssetUrl('assets/logo/clients/' + configured.toUpperCase() + '_FAVICON.svg');
+}
+
+function updateValidatePageMeta(clientConfig) {
   if (typeof document === 'undefined') return;
 
   document.title = validatePageConfig.title;
@@ -21,7 +31,7 @@ function updateValidatePageMeta() {
     favicon.setAttribute('rel', 'icon');
     document.head.appendChild(favicon);
   }
-  favicon.setAttribute('href', validatePageConfig.favicon);
+  favicon.setAttribute('href', resolveFavicon(clientConfig));
 }
 
 function readStoredValidationResponse() {
@@ -145,6 +155,10 @@ export default function Validate() {
     },
     [resData]
   );
+
+  useEffect(function () {
+    if (clientConfig) updateValidatePageMeta(clientConfig);
+  }, [clientConfig]);
 
   const handleFaq = function () {
     const pdfKey = (clientConfig && clientConfig.faqPdfKey) || 'Help_FAQ_pdf';

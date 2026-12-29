@@ -42,10 +42,10 @@ export class ValidateEntryEngine {
     isBook(resData) {
         const raw =
             resData && resData.type ?
-            resData.type :
-            resData && resData.impact && resData.impact.type ?
-            resData.impact.type :
-            '';
+                resData.type :
+                resData && resData.impact && resData.impact.type ?
+                    resData.impact.type :
+                    '';
         const value = String(raw).toLowerCase();
         return value === 'book' || value === 'books';
     }
@@ -65,11 +65,11 @@ export class ValidateEntryEngine {
                 [
                     'Book Subtitle',
                     impact.shorttitle && impact.shorttitle !== impact.projecttitle ?
-                    impact.shorttitle :
-                    '',
+                        impact.shorttitle :
+                        '',
                 ],
                 ['ISBN', impact.identifier || resData.journalid || ''],
-            ].filter(function(fact) {
+            ].filter(function (fact) {
                 return Boolean(fact[1]);
             });
         }
@@ -81,14 +81,14 @@ export class ValidateEntryEngine {
             ['Publication date', this.publicationDate(resData)],
             ['ISSN (ppub)', resData.issnppub || ''],
             ['ISSN (epub)', resData.issnepub || ''],
-        ].filter(function(fact) {
+        ].filter(function (fact) {
             return Boolean(fact[1]);
         });
     }
 
     renderCoverName(resData) {
         const impact = (resData && resData.impact) || {};
-        const raw = resData.supplematerialcover ||  resData.journalid || '';
+        const raw = resData.supplematerialcover || resData.journalid || '';
         return String(raw).replace(/\.(png|jpg|jpeg)$/i, '');
     }
 
@@ -102,11 +102,9 @@ export class ValidateEntryEngine {
         );
     }
 
-    sectionLabel(section) {
-        const firstContent = section && section.toccontent && section.toccontent[0];
-        const result1 = firstContent && typeof firstContent === 'object' ? firstContent.docnumber : '';
-        const result2 = (section && (section.toctitle || section.subject || section.doctype)) || '';
-        return result1 ? result1 : result2;
+    docnumber(section) {
+        const result2 = (section && (section.docnumber || section.basenumber || section.subject)) || '';
+        return result2;
     }
 
     lookupById(map, id) {
@@ -267,18 +265,18 @@ export class ValidateEntryEngine {
 
         const rows = [];
         const self = this;
-        sections.forEach(function(section) {
+        sections.forEach(function (section) {
             const content = section.toccontent || {};
             Object.keys(content)
-                .sort(function(a, b) {
+                .sort(function (a, b) {
                     return Number(a) - Number(b);
                 })
-                .forEach(function(key) {
+                .forEach(function (key) {
                     const rawValue = content[key];
                     const id = self.contentId(rawValue);
                     if (!id) return;
                     rows.push({
-                        subject: self.sectionLabel(section),
+                        docnumber: self.docnumber(rawValue),
                         title: self.contentTitle(resData, id, rawValue),
                         details: self.contentDetails(rawValue),
                         status: self.displayStatus(self.articleStatus(resData, id)),
@@ -292,7 +290,7 @@ export class ValidateEntryEngine {
     renderRows(resData, book) {
         const rows = this.contentRows(resData);
         if (!book) return rows;
-        return rows.map(function(row, index) {
+        return rows.map(function (row, index) {
             return {
                 subject: 'Chapter ' + (index + 1),
                 title: row.title,

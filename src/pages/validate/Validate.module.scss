@@ -1,0 +1,17 @@
+.wrap {
+    display: block;
+}
+
+:global(.download-faq),
+:global(.download-user-guide),
+:global([data-email]) {
+    font-weight: 600;
+    color: rgb(171, 81, 7) !important;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+}
