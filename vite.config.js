@@ -1,4 +1,5 @@
 import path from 'node:path';
+import fs from 'node:fs';
 import {
     fileURLToPath
 } from 'node:url';
@@ -11,6 +12,10 @@ import legacy from '@vitejs/plugin-legacy';
 
 const __dirname = path.dirname(fileURLToPath(
     import.meta.url));
+const packageJson = JSON.parse(fs.readFileSync(
+    path.resolve(__dirname, 'package.json'),
+    'utf8'
+));
 
 const ENV_FILES = {
     development: 'env/env.local.js',
@@ -48,6 +53,17 @@ export default defineConfig(({
             include: ['react-router-dom', 'axios'],
         },
         build: {
+            minify: true,
+            esbuild: {
+                keepNames: true,
+            },
+            rollupOptions: {
+                output: {
+                    entryFileNames: `assets/[name]-v${packageJson.version}.js`,
+                    chunkFileNames: `assets/[name]-v${packageJson.version}.js`,
+                    assetFileNames: `assets/[name]-v${packageJson.version}[extname]`,
+                },
+            },
             target: ['es2019', 'chrome72', 'firefox66', 'edge80', 'safari14.1'],
             cssTarget: ['chrome72', 'firefox66', 'edge80', 'safari14.1'],
         },
