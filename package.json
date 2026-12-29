@@ -1,12 +1,13 @@
 {
     "name": "cms-frontend",
     "private": true,
-    "version": "1.0.0",
+    "version": "1.0.6",
     "type": "module",
     "scripts": {
         "dev": "vite --mode development",
         "dev:uat": "vite --mode uat",
         "build": "vite build --mode prod",
+        "build:local": "vite build --mode development",
         "build:uat": "vite build --mode uat",
         "build:prod": "vite build --mode prod"
     },

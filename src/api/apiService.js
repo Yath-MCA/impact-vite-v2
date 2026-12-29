@@ -290,6 +290,9 @@ class FetchService {
     if (/^https?:\/\//i.test(endpoint)) {
       return endpoint;
     }
+    if (endpoint.indexOf(this.config.baseURL) === 0) {
+      return endpoint;
+    }
     return `${this.config.baseURL}${endpoint}`;
   }
 

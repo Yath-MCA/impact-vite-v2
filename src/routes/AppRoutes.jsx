@@ -15,10 +15,15 @@ const Validate = lazy(function () { return import('../pages/validate'); });
 const Editor = lazy(function () { return import('../pages/editor'); });
 const ReadOnly = lazy(function () { return import('../pages/readonly'); });
 
-const DEPLOYMENT_CONTEXTS = ['/react-app', '/vite'];
+const DEPLOYMENT_CONTEXTS = ['/react-app', '/vite', '/impact_vite_new'];
 
 function getRouterBasename() {
   if (typeof window === 'undefined') return '';
+
+  const configured = import.meta.env.VITE_BASE_PATH;
+  if (configured) {
+    return configured.replace(/\/$/, '') || '';
+  }
 
   const pathname = window.location.pathname;
   return DEPLOYMENT_CONTEXTS.find((context) =>

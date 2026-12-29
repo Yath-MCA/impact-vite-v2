@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import legacy from '@vitejs/plugin-legacy';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: './',
   plugins: [
     react(),
@@ -17,6 +17,11 @@ export default defineConfig({
     }),
   ],
   build: {
+    // Minify every build while preserving function and class names for debugging.
+    minify: true,
+    esbuild: {
+      keepNames: true,
+    },
     // Down-levels ES2020+ syntax (?. / ?? / top-level await) to ES2019-safe syntax
     target: ['es2019', 'chrome72', 'firefox66', 'edge80', 'safari14.1'],
     cssTarget: ['chrome72', 'firefox66', 'edge80', 'safari14.1'],
@@ -30,4 +35,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

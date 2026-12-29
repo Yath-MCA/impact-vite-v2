@@ -16,8 +16,21 @@ const MONTHS = [
 
 export class ValidateEntryEngine {
     constructor(baseUrl) {
-        this.baseUrl = baseUrl ||
-            import.meta.env.BASE_URL || '/';
+        this.baseUrl = baseUrl || this.getAppBasePath();
+    }
+
+    getAppBasePath() {
+        const configured = import.meta.env.VITE_BASE_PATH;
+        if (configured) return configured.replace(/\/$/, '') + '/';
+        if (typeof window !== 'undefined') {
+            const contexts = ['/react-app', '/vite', '/impact_vite_new'];
+            const pathname = window.location.pathname;
+            const context = contexts.find(function (candidate) {
+                return pathname === candidate || pathname.indexOf(candidate + '/') === 0;
+            });
+            if (context) return context + '/';
+        }
+        return '/';
     }
 
     hasToc(resData) {

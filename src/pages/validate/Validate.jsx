@@ -6,6 +6,7 @@ import { resolveClient } from '../../config/clients';
 import PublicationItemsView from '../../features/publications/PublicationItemsView';
 import { getValidationClient } from '../../utils/validateResponse';
 import { validatePageConfig } from './page.config';
+import { isLocalHost } from '../../api/runtimeFlags.js';
 
 const VALIDATED_RESPONSE_STORAGE_KEY = 'impact:validated-response';
 
@@ -33,6 +34,25 @@ function readStoredValidationResponse() {
   }
 }
 
+function isValidationDiagnosticDomain() {
+  if (typeof window === 'undefined') return false;
+  if (isLocalHost(window.location.href)) return true;
+  return /(^|[-.])uat([-.]|$)/i.test(window.location.hostname);
+}
+
+function redactValidationKey(value) {
+  const text = String(value || '');
+  if (!text) return '';
+  return text.length <= 4 ? '****' : `${'*'.repeat(Math.max(4, text.length - 4))}${text.slice(-4)}`;
+}
+
+function logValidationDiagnostic(label, details) {
+  if (!isValidationDiagnosticDomain() || typeof console === 'undefined') return;
+  console.groupCollapsed(`[validate] ${label}`);
+  console.log(details);
+  console.groupEnd();
+}
+
 export default function Validate() {
   const [searchParams] = useSearchParams();
   const key = searchParams.get('key') || '';
@@ -48,8 +68,12 @@ export default function Validate() {
   useEffect(
     function () {
       if (!key) {
+        logValidationDiagnostic('no validation key; request skipped', {
+          url: typeof window !== 'undefined' ? window.location.href : '',
+        });
         const storedResponse = readStoredValidationResponse();
         if (storedResponse) {
+          logValidationDiagnostic('cached response restored', storedResponse);
           setResData(storedResponse);
           return undefined;
         }
@@ -62,11 +86,21 @@ export default function Validate() {
       setLoading(true);
       setError('');
 
+      const requestPayload = { key: key };
+      logValidationDiagnostic('request', {
+        url: apiService.buildUrl(API_ENDPOINTS.URL_VALIDITY),
+        payload: { key: redactValidationKey(key) },
+      });
+
       apiService
-        .makeRequest(API_ENDPOINTS.URL_VALIDITY, { key: key })
+        .makeRequest(API_ENDPOINTS.URL_VALIDITY, requestPayload)
         .then(function (response) {
           if (!active) return;
-          const validatedResponse = response.data || {};
+          logValidationDiagnostic('response', response);
+          // apiService.makeRequest returns axiosResponse.data already.
+          // Reading response.data here would discard the backend payload's
+          // top-level fields (r, data, client, etc.) and prevent rendering.
+          const validatedResponse = response || {};
           setResData(validatedResponse);
 
           try {
@@ -78,19 +112,17 @@ export default function Validate() {
             // Storage can be unavailable in private or restricted browser modes.
           }
 
-          // Keep the bearer key out of browser history and the visible URL
-          // after the backend has accepted it. The current request already
-          // completed with the original key before this URL is changed.
-          if (typeof window !== 'undefined') {
-            window.history.replaceState(
-              {},
-              document.title,
-              window.location.pathname
-            );
-          }
+          // Temporary compatibility mode: retain the complete legacy key in
+          // the URL so a refresh revalidates the same shared link. Key removal
+          // is deferred to a later security-hardening change.
         })
         .catch(function (err) {
           if (!active) return;
+          logValidationDiagnostic('error', {
+            message: err && err.message,
+            status: err && err.response && err.response.status,
+            response: err && err.response && err.response.data,
+          });
           setError((err && err.message) || 'Link validation failed.');
         })
         .finally(function () {
